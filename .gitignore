@@ -6,3 +6,4 @@ public
 *.log
 coverage
 .DS_Store
+packaged app

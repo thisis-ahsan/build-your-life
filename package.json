@@ -1,0 +1,25 @@
+{
+  "name": "build-your-life",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Social productivity and habit tracking for groups of friends",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -n SERVER,CLIENT -c cyan,magenta \"npm run dev -w server\" \"npm run dev -w client\"",
+    "dev:server": "npm run dev -w server",
+    "dev:client": "npm run dev -w client",
+    "build": "npm run build -w client && node -e \"const fs=require('node:fs');fs.rmSync('server/src/public',{recursive:true,force:true});fs.cpSync('client/dist','server/src/public',{recursive:true})\"",
+    "start": "npm run start -w server",
+    "test": "npm run test -w server",
+    "lint": "npm run lint -w server && npm run lint -w client"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
